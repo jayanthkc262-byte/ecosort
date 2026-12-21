@@ -1,0 +1,121 @@
+{
+  "dataset": "TrashNet resized",
+  "seed": 42,
+  "train": 1716,
+  "validation": 303,
+  "test": 505,
+  "duplicates_removed": 3,
+  "C": 0.1,
+  "temperature": 0.8418364617913063,
+  "correct": 438,
+  "accuracy": 0.8673267326732673,
+  "labels": [
+    "cardboard",
+    "glass",
+    "metal",
+    "paper",
+    "plastic",
+    "trash"
+  ],
+  "matrix": [
+    [
+      74,
+      0,
+      1,
+      3,
+      0,
+      3
+    ],
+    [
+      0,
+      86,
+      6,
+      1,
+      7,
+      0
+    ],
+    [
+      0,
+      2,
+      73,
+      3,
+      4,
+      0
+    ],
+    [
+      2,
+      1,
+      1,
+      111,
+      2,
+      2
+    ],
+    [
+      0,
+      7,
+      4,
+      5,
+      79,
+      1
+    ],
+    [
+      0,
+      1,
+      3,
+      5,
+      3,
+      15
+    ]
+  ],
+  "metrics": {
+    "cardboard": {
+      "precision": 0.9736842105263158,
+      "recall": 0.9135802469135802,
+      "f1-score": 0.9426751592356688,
+      "support": 81.0
+    },
+    "glass": {
+      "precision": 0.8865979381443299,
+      "recall": 0.86,
+      "f1-score": 0.8730964467005076,
+      "support": 100.0
+    },
+    "metal": {
+      "precision": 0.8295454545454546,
+      "recall": 0.8902439024390244,
+      "f1-score": 0.8588235294117647,
+      "support": 82.0
+    },
+    "paper": {
+      "precision": 0.8671875,
+      "recall": 0.9327731092436975,
+      "f1-score": 0.8987854251012146,
+      "support": 119.0
+    },
+    "plastic": {
+      "precision": 0.8315789473684211,
+      "recall": 0.8229166666666666,
+      "f1-score": 0.8272251308900523,
+      "support": 96.0
+    },
+    "trash": {
+      "precision": 0.7142857142857143,
+      "recall": 0.5555555555555556,
+      "f1-score": 0.625,
+      "support": 27.0
+    },
+    "accuracy": 0.8673267326732673,
+    "macro avg": {
+      "precision": 0.8504799608117061,
+      "recall": 0.8291782468030874,
+      "f1-score": 0.8376009485565347,
+      "support": 505.0
+    },
+    "weighted avg": {
+      "precision": 0.8670565304413357,
+      "recall": 0.8673267326732673,
+      "f1-score": 0.8660078022423648,
+      "support": 505.0
+    }
+  }
+}

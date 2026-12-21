@@ -1,0 +1,30 @@
+EcoSort | Browser edition
+
+The project uses the EcoSort rebuild's six-class head and frozen feature extractor.
+This browser adaptation uses React, WebAssembly and single-threaded ONNX Runtime Web 1.22.
+The model uses 224 x 224 RGB images and an additional mirrored view per prediction.
+Reviews stay in session storage. The web app has no shared prediction database.
+
+Sources
+
+TrashNet, Gary Thung and Mindy Yang
+https://github.com/garythung/trashnet
+Photographs from dataset-resized
+cardboard290.jpg, glass183.jpg, metal166.jpg, paper140.jpg, plastic13.jpg,
+trash123.jpg and plastic393.jpg (bottle).
+MIT notice at /licenses/TrashNet.txt
+
+MobileNetV2-12 from ONNX Model Zoo
+https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
+Modified by taking the output of tensor 472 and specifying its shape
+as batch_size by 1280 features. The final classifier is trained separately
+with TrashNet data. The executable graph is compressed here for transport.
+Apache License 2.0 at /licenses/Apache-2.0.txt
+
+ONNX Runtime Web 1.22.0, Microsoft
+https://github.com/microsoft/onnxruntime
+MIT notice at /licenses/ORT.txt and other notices at /licenses/ThirdPartyNotices.txt
+
+React and ReactDOM 18.3.1
+https://github.com/facebook/react
+MIT notices at /licenses/React.txt and /licenses/ReactDOM.txt
