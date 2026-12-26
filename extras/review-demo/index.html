@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoSort | Prediction review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f4;color:#113a36;font:16px/1.5 system-ui,sans-serif}main{max-width:940px;margin:auto;padding:5vh 5%}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a4bbb5;padding-bottom:18px}strong{font-size:21px}a{color:inherit}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:36px 0 0;line-height:1.15}p{margin:10px 0 22px;color:#45605a}section{background:white;border:1px solid #d4e0dc;border-radius:14px;padding:21px;margin:18px 0}h2{font-size:19px;margin:0 0 12px}form,.row{display:flex;align-items:end;gap:15px;flex-wrap:wrap}input,button,select{border-radius:7px;padding:10px 14px;font:inherit;border:1px solid #a4bbb5;background:white;color:inherit}label{display:grid;gap:6px;font-size:15px}button{background:#116451;color:white;border-color:#116451;cursor:pointer;font-weight:600}button:hover{background:#174139}button:focus-visible{outline:3px solid orange}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:12px}#stats div{padding:14px;background:#deece6;border-radius:10px}b{display:block;font-size:28px}.row{border-top:1px solid #d4e0dc;padding:14px 0;align-items:center}.row span{margin-right:auto}#msg{color:#17523f;margin:10px 0 0}small{color:#52665e}
+</style>
+<main><header><strong>EcoSort / Review</strong><a href="/docs">API docs ↗</a></header>
+<h1>Prediction review</h1><p>Simulate a six-class model. Scores below 0.80 enter the queue. Higher scores and exact matches at 0.80 are accepted automatically.</p>
+<div id="stats"></div>
+<section><h2>Simulate a prediction</h2>
+<form id="add"><label>Predicted class<select id="label"></select></label><label>Confidence (0–1)<input id="score" type="number" min="0" max="1" step="any" value="0.62" required></label><button>Add prediction</button></form>
+<div role="status" id="msg"></div></section>
+<section><h2>Pending reviews</h2><div id="queue"></div></section>
+<small>Local practice data only. Corrected predictions are a subset of reviewed predictions. The queue shows the first 25 pending items.</small></main>
+<script>
+const el=id=>document.getElementById(id);
+function options(s){for(let n=0;n<6;n++)s.add(new Option("Class "+n,n))}
+options(el('label'));
+async function api(path,method='GET',body){
+ const r=await fetch(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw Error('Request failed ('+r.status+'). Refresh to check the latest data.');
+ return r.json()
+}
+async function refresh(){
+ const [stats,rows]=await Promise.all([api('/summary'),api('/reviews')]);
+ el('stats').replaceChildren();
+ for(const k of ['Pending','Accepted','Reviewed','Corrected']){
+ const d=document.createElement('div'),b=document.createElement('b');b.textContent=stats[k.toLowerCase()];d.append(k,b);el('stats').append(d)}
+ el('queue').textContent=rows.length?'':'No pending reviews. Add a prediction below 0.80 to try it.';
+ for(const x of rows){
+ const row=document.createElement('div'),s=document.createElement('select'),btn=document.createElement('button'),txt=document.createElement('span');
+ row.className='row';txt.textContent='#'+x.id+' · Class '+x.class_id+' · Score '+x.confidence;options(s);s.value=x.class_id;
+ s.setAttribute('aria-label','Final class for prediction '+x.id);btn.textContent='Confirm review';
+ btn.onclick=async()=>{btn.disabled=true;try{await api('/reviews/'+x.id,'PUT',{class_id:+s.value});el('msg').textContent='Saved review for #'+x.id+'.';await refresh()}catch(e){el('msg').textContent=e.message;btn.disabled=false}};
+ row.append(txt,s,btn);el('queue').append(row)}
+}
+el('add').onsubmit=async e=>{e.preventDefault();const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{const x=await api('/predictions','POST',{class_id:+el('label').value,confidence:+el('score').value});el('msg').textContent='Prediction #'+x.id+' is '+x.status+'.';await refresh()}catch(e){el('msg').textContent=e.message}finally{btn.disabled=false}};
+refresh().catch(e=>el('msg').textContent=e.message)
+</script></html>
