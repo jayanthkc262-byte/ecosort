@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"start":"wrangler dev","deploy":"wrangler deploy"},"dependencies":{"zod":"3.25.76"},"devDependencies":{"wrangler":"4.92.0"}}
