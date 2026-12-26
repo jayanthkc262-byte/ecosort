@@ -1,0 +1,5 @@
+Account registration and session OK
+User isolation OK
+Persistence and review OK
+Deletion OK
+Scene persistence and extra review categories OK

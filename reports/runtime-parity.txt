@@ -1,0 +1,19 @@
+bottle       plastic      Python  99.82%   Web  99.82%
+cardboard    cardboard    Python  50.81%   Web  50.81%
+glass        glass        Python  95.85%   Web  95.85%
+metal        metal        Python  88.25%   Web  88.25%
+paper        paper        Python  99.97%   Web  99.97%
+plastic      unknown      Python  60.26%   Web  60.26%
+trash        trash        Python  53.50%   Web  53.50%
+bottles      plastic      Python  86.54%   Web  86.54%
+cardboard11  cardboard    Python  99.88%   Web  99.88%
+glass11      glass        Python  94.36%   Web  94.36%
+metal15      metal        Python  77.77%   Web  77.77%
+paper17      paper        Python  99.97%   Web  99.97%
+trash05      trash        Python  99.94%   Web  99.94%
+studio       plastic      Python  99.61%   Web  99.61%
+object-Battery unknown      Python  56.00%   Web  56.00%
+object-Mobile unknown      Python  62.05%   Web  62.05%
+object-PCB   unknown      Python  52.86%   Web  52.86%
+object-shoes unknown      Python  59.55%   Web  59.55%
+All 18 labels, suggestions and review decisions match.

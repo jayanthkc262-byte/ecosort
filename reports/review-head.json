@@ -1,0 +1,42 @@
+{
+  "labels": [
+    "other",
+    "battery",
+    "footwear",
+    "electronics"
+  ],
+  "epoch": 35,
+  "threshold": 0.65,
+  "augmented_train": 1716,
+  "auxiliary_examples": 5886,
+  "train": 11071,
+  "validation": 1523,
+  "test": 2284,
+  "matrix": [
+    [
+      1456,
+      0,
+      0,
+      0
+    ],
+    [
+      13,
+      201,
+      0,
+      2
+    ],
+    [
+      16,
+      0,
+      326,
+      0
+    ],
+    [
+      8,
+      1,
+      0,
+      261
+    ]
+  ],
+  "additional_checks": 0
+}

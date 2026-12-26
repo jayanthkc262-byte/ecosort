@@ -1,0 +1,19 @@
+test_already_accepted (test_api.ApiTests.test_already_accepted) ... ok
+test_bad_classes (test_api.ApiTests.test_bad_classes) ... ok
+test_below_threshold (test_api.ApiTests.test_below_threshold) ... ok
+test_class_zero_is_valid (test_api.ApiTests.test_class_zero_is_valid) ... ok
+test_confidence_bounds (test_api.ApiTests.test_confidence_bounds) ... ok
+test_confirmation_is_not_a_correction (test_api.ApiTests.test_confirmation_is_not_a_correction) ... ok
+test_conflict_preserves_first_reviewer_decision (test_api.ApiTests.test_conflict_preserves_first_reviewer_decision) ... ok
+test_correction_preserves_prediction (test_api.ApiTests.test_correction_preserves_prediction) ... ok
+test_duplicate (test_api.ApiTests.test_duplicate) ... ok
+test_exact_threshold (test_api.ApiTests.test_exact_threshold) ... ok
+test_missing (test_api.ApiTests.test_missing) ... ok
+test_persistence (test_api.ApiTests.test_persistence) ... ok
+test_queue_order_and_limit (test_api.ApiTests.test_queue_order_and_limit) ... ok
+test_summary (test_api.ApiTests.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.522s
+
+OK

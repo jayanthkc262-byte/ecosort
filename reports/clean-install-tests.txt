@@ -1,0 +1,35 @@
+test_app_assets (test_ecosort.TestEcoSort.test_app_assets) ... ok
+test_file_size (test_ecosort.TestEcoSort.test_file_size) ... ok
+test_holdout (test_ecosort.TestEcoSort.test_holdout) ... ok
+test_invalid_photo (test_ecosort.TestEcoSort.test_invalid_photo) ... ok
+test_low_score (test_ecosort.TestEcoSort.test_low_score) ... ok
+test_paper (test_ecosort.TestEcoSort.test_paper) ... ok
+test_review_and_history (test_ecosort.TestEcoSort.test_review_and_history) ... ok
+test_six_scores (test_ecosort.TestEcoSort.test_six_scores) ... ok
+test_threshold (test_ecosort.TestEcoSort.test_threshold) ... ok
+test_unknown (test_ecosort.TestEcoSort.test_unknown) ... ok
+test_account_deletion (test_upgrade.UpgradeTests.test_account_deletion) ... ok
+test_alpha_and_size (test_upgrade.UpgradeTests.test_alpha_and_size) ... ok
+test_batch_queue (test_upgrade.UpgradeTests.test_batch_queue) ... ok
+test_corrupted_and_unsupported (test_upgrade.UpgradeTests.test_corrupted_and_unsupported) ... ok
+test_csv_and_delete (test_upgrade.UpgradeTests.test_csv_and_delete) ... ok
+test_exif (test_upgrade.UpgradeTests.test_exif) ... ok
+test_exported_locator (test_upgrade.UpgradeTests.test_exported_locator) ... ok
+test_guest_no_persistence (test_upgrade.UpgradeTests.test_guest_no_persistence) ... ok
+test_health (test_upgrade.UpgradeTests.test_health) ... ok
+test_image_quality (test_upgrade.UpgradeTests.test_image_quality) ... ok
+test_invalid_credentials (test_upgrade.UpgradeTests.test_invalid_credentials) ... ok
+test_known_class_rejection (test_upgrade.UpgradeTests.test_known_class_rejection) ... ok
+test_login_logout (test_upgrade.UpgradeTests.test_login_logout) ... ok
+test_migration (test_upgrade.UpgradeTests.test_migration) ... ok
+test_private_records (test_upgrade.UpgradeTests.test_private_records) ... ok
+test_rate_and_origin (test_upgrade.UpgradeTests.test_rate_and_origin) ... ok
+test_review_feedback (test_upgrade.UpgradeTests.test_review_feedback) ... ok
+test_review_parameter_integrity (test_upgrade.UpgradeTests.test_review_parameter_integrity) ... ok
+test_scene_history_and_new_categories (test_upgrade.UpgradeTests.test_scene_history_and_new_categories) ... ok
+test_two_users (test_upgrade.UpgradeTests.test_two_users) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 9.849s
+
+OK

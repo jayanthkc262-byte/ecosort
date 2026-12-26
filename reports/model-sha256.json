@@ -1,0 +1,12 @@
+{
+  "model/legacy.onnx": "74eb73bd44b5a9b9ea70c6c20f8040ed1e9935d89e44a52328c85ac0c74943dc",
+  "model/legacy.npz": "0c221f1ed31b941894a41d15f8c9560e5493ec8ca4acfcdaaa2c6ee78d7411ca",
+  "model/features.onnx": "f201996292c79b86af19ebed1ca17ecf27d2324162cff9a3514a30e2102b7812",
+  "model/head.npz": "b93b6a23ff08b5ae0b53740ff0deb4dcb70ce57ac65844b9fc8fabf418ab94dd",
+  "docs/engine/review.bin": "1c3d6b4e2b06acf2db0057d03b67d4c697a41f056c5c08a435992a486ea0ce18",
+  "docs/engine/wasm.bin": "9cf52e49ca52218f91775fd6b5135e93cfba0feca0bac66703d54b85788f2d11",
+  "docs/engine/head.bin": "542d10f8e0157eec1338e91ef65eb0ad9ab4290c51d77086d904ee1f86302336",
+  "docs/engine/items.bin": "c35f55630129ad92e46fe9e7c1e44c495677c0dc3546d88db36dedf265015672",
+  "docs/engine/specialist.bin": "7dc9ea2b5da6766ad5cf3f87514f92737297223659661a855d89d054a6ed2cf0",
+  "docs/engine/mobile.bin": "2296107a3ca6188b539817900a60acf6ba01158a999061887f7504b62e9101df"
+}

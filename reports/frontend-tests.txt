@@ -1,0 +1,35 @@
+
+> ecosort-studio@4.0.0 test
+> node --test tests/*.test.mjs
+
+✔ review keeps model output (7.635285ms)
+✔ correction count (1.981774ms)
+✔ accepted and pending counts (0.293031ms)
+✔ empty dashboard (0.166757ms)
+✔ day grouping (117.592625ms)
+✔ month grouping (5.561496ms)
+✔ CSV preserves both labels (5.728218ms)
+✔ camera repeats (0.287934ms)
+✔ assistant flags batteries (0.444885ms)
+✔ assistant supports every manual category (3.660082ms)
+✔ sorted rankings (1.769421ms)
+✔ reject corruption before decode (5.151164ms)
+✔ check JPEG and WebP (1.324832ms)
+✔ low detail (38.199747ms)
+✔ Netlify accounts, isolation and scan review using the Blobs emulator (3997.011332ms)
+✔ RGB normalization and channel order (12.033364ms)
+✔ detector clips edges, suppresses duplicates and limits boxes (5.571981ms)
+✔ exposure, contrast and signature differences (3.985284ms)
+✔ a tracked result cannot be reused for two targets or a different object (1.309585ms)
+✔ manual crop remains exact and automatic padding stays in the image (0.427531ms)
+✔ automatic sampling backs off on slow devices (0.261405ms)
+✔ review classifier abstains when no category clears its threshold (3.482187ms)
+✔ redrawing a detected item replaces the closest matching box (0.917328ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4889.520713
