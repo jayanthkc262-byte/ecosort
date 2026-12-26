@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title EcoSort - local demo
+title EcoSort - AI-Based Waste Classification
 if not exist "app.py" goto missing
 if not exist "requirements.txt" goto missing
 if exist ".venv\Scripts\python.exe" goto dependencies
@@ -9,11 +9,11 @@ echo Creating a private Python 3.12 environment for EcoSort...
 py -3.12 -m venv .venv
 if errorlevel 1 goto pythonerror
 :dependencies
-if exist ".venv\setup-complete" goto tests
+if exist ".venv\setup-eco4" goto tests
 echo Installing packages for the first run. Internet is needed for this step.
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
 if errorlevel 1 goto failed
-echo ready>".venv\setup-complete"
+echo ready>".venv\setup-eco4"
 :tests
 echo Checking the model and app. Please wait...
 ".venv\Scripts\python.exe" -m unittest -q

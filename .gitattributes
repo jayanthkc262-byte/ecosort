@@ -6,9 +6,11 @@
 *.png binary
 *.onnx binary
 *.npz binary
-static/react*.js linguist-vendored=true
 docs/react*.js linguist-vendored=true
 docs/engine/runtime.mjs linguist-vendored=true
 docs/engine/ort-wasm-simd-threaded.mjs linguist-vendored=true
 docs/app.js linguist-generated=true
-static/app.js linguist-generated=true
+docs/studio-*.js linguist-generated=true
+docs/pdf-lib.min.js linguist-vendored=true
+*.woff2 binary
+*.webp binary

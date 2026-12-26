@@ -1,34 +1,57 @@
-"""Recheck the saved model against the 505 test files in the original TrashNet ZIP."""
-import csv
-import hashlib
-import json
+"""Independent evaluation using exported runtime assets, including review policy."""
+
 from pathlib import Path
-import sys
-import zipfile
+import sys, hashlib, csv, json, zipfile
+from classifier import ROOT, engine, analyze, LABELS
+from fit_upgrade import report
 import numpy as np
-from classifier import ROOT, LABELS, embeddings, engine, prepare
 
 
-def evaluate(archive):
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != '0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2':
-        raise ValueError('Use the unmodified dataset-resized.zip from TrashNet.')
-    with (ROOT/'model/split.csv').open() as f:
-        names = [r['file'] for r in csv.DictReader(f) if r['split']=='test']
+def evaluate(folder):
+    rows = list(csv.DictReader((ROOT / "model/manifest.csv").open()))
     net = engine()
-    matrix = np.zeros((len(LABELS),len(LABELS)),dtype=int)
-    with zipfile.ZipFile(archive) as source, np.load(ROOT/'model/head.npz',allow_pickle=False) as head:
-        for offset in range(0,len(names),12):
-            group = names[offset:offset+12]
-            x = embeddings(net,[prepare(source.read(name)) for name in group])
-            scores = (x @ head['weights'].T + head['bias'])/head['temperature']
-            for name,guess in zip(group,scores.argmax(axis=1)):
-                matrix[LABELS.index(name.split('/')[1]),guess] += 1
-    report = json.loads((ROOT/'model/evaluation.json').read_text())
-    print(matrix)
-    print(f'{matrix.trace()}/{matrix.sum()} correct, accuracy {matrix.trace()/matrix.sum():.2%}')
-    if matrix.tolist()!=report['matrix']:
-        raise RuntimeError('Results differ from the saved confusion matrix.')
+    expected = json.loads((ROOT / "model/evaluation.json").read_text())
+    result = {}
+    for archive, metrics in [
+        ("trashnet.zip", expected),
+        ("real.zip", expected["realwaste"]),
+    ]:
+        y = []
+        p = []
+        review = []
+        ood = flagged = 0
+        with zipfile.ZipFile(folder / archive) as z:
+            for row in rows:
+                if row["source"] != archive or row["split"] != "test":
+                    continue
+                raw = z.read(row["file"])
+                if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+                    raise ValueError(row["file"])
+                out = analyze(net, raw)
+                target = int(row["target"])
+                if target >= 6:
+                    ood += 1
+                    flagged += int(out["decision"] == "pending")
+                    continue
+                y.append(target)
+                p.append([out["scores"][label] for label in LABELS])
+                review.append(out["decision"] == "pending")
+        info = report(np.array(y), np.array(p), np.array(review))
+        assert info["matrix"] == metrics["matrix"], archive
+        result[archive] = dict(**info, out_of_scope=ood, flagged=flagged)
+        print(
+            archive,
+            info["correct"],
+            info["test"],
+            info["accuracy"],
+            info["accepted"],
+            info["accepted_correct"],
+            ood,
+            flagged,
+            flush=True,
+        )
+    (ROOT / "reports/exported.json").write_text(json.dumps(result, indent=2))
 
 
-if __name__=='__main__':
-    evaluate(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'training-cache/trashnet.zip')
+if __name__ == "__main__":
+    evaluate(Path(sys.argv[1]))

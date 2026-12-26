@@ -1,0 +1,21 @@
+EcoSort by Jayanth K C
+
+Open the public application at https://ecosort-studio.prosperousolm128.chatgpt.site
+Select Create account or Continue as guest.
+Open Scene and select Try sample scene for a five-bottle demonstration.
+For a still photo choose Live camera, disable Auto scan, and press Capture.
+Use Retake or select the item. Draw around a missed item with Select area.
+Read guide/VISION.md for camera controls, model results and limitations.
+
+For local use install 64-bit Python 3.12 with the Windows launcher.
+Extract all files. Double-click Start-Windows.bat in this directory.
+The public account and local account are independent.
+
+To publish on Netlify, install Node.js 22.12 or newer and run Publish-Netlify.bat.
+See guide/NETLIFY.md for account and hosting details.
+
+README.md provides an overview. Open guide for installation, architecture,
+evaluation, interview questions, resume wording and QA notes.
+The three original ZIPs are preserved unmodified under backups.
+The runtime includes trained weights. Download training datasets only if
+you intend to reproduce the experiment.

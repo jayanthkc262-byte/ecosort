@@ -23,3 +23,15 @@ Thumbs.db
 .coverage
 htmlcov/
 .vscode/*.local.json
+playwright-report/
+test-results/
+.wrangler/
+*.tar.gz
+.ruff_cache/
+
+.netlify/
+
+venv/
+backups/
+*.tmp
+.cache/

@@ -1,104 +1,86 @@
-# EcoSort
+# EcoSort – AI-Based Waste Classification
 
-[**Try the live demo**](https://ecosort-materials.openoleander4.chatgpt.site/) · [Test results](model/evaluation.json) · [Training code](train.py) · [API tests](test_ecosort.py)
+[Open the live application](https://ecosort-studio.prosperousolm128.chatgpt.site) · [Model report](reports/Model-Evaluation.pdf) · [API and installation](guide/OPERATIONS.md) · [Training and evaluation](guide/MODEL.md) · [Portfolio and interview guide](guide/INTERVIEW.md)
 
-EcoSort predicts whether a photo shows cardboard, glass, metal, paper, plastic or trash. It flags low-confidence predictions for review and lets a person correct any label. Both versions support English and Kannada.
+EcoSort locates items in photos, live camera frames and recorded clips, compares likely materials and flags uncertain results for review. The hosted version runs image inference in a browser worker. Signed-in users can keep prediction metadata across devices. The Windows package includes an independent Python, FastAPI and SQLite version.
 
-| Held-out accuracy | Test photos | Macro F1 | Review threshold |
-| --- | --- | --- | --- |
-| 86.73% | 438 correct out of 505 | 0.838 | Below 80% |
+**Project owner** Jayanth K C · Educational project with AI-assisted development. This release retains the original [repository address](https://github.com/jayanthkc262-byte/ecosort) and leaves the [previous deployment](https://ecosort-materials.openoleander4.chatgpt.site/) available.
 
-The figures describe this AI-assisted rebuild of a team project using public TrashNet data. The evaluation uses the exported Python model.
+![Sign in or choose a guest session](reports/EcoSort-Login.jpg)
 
-## Try it in a minute
+## Start in a browser
 
-1. Open the [demo](https://ecosort-materials.openoleander4.chatgpt.site/). The bottle should be classified as plastic. The first visit downloads about 11 MB of model and runtime files.
-2. Select **Glass**. Its top score falls below 80%, so EcoSort marks it pending.
-3. Select **Trash**. The model confidently predicts paper for this sample. Select **Trash** in the review menu and click **Save review** to see both labels side by side.
+1. Choose **Create account** for persistent history, or **Continue as guest** for temporary scans. Use a unique password. There is no password recovery service.
+2. Use **Image** for one item, **Live camera** to scan or capture a still, **Scene** for several objects or a video, and **Batch** for up to 20 separate photos. Supported formats are still JPEG, PNG and WebP, up to 8 MiB and 16 MP per file.
+3. Compare the top three scores. Use **View all** for the full distribution. When unsure, take a closer photo in even light. Confirm a label or correct it once.
+4. Open **Analytics** to examine daily or monthly trends, **Review** for pending items, **History** for filtered CSV and PDF exports and **Model** for the benchmark and confusion matrices.
+5. **Settings** controls scan logging, deletion and sign-out. Camera logging is opt-in. The first studio bottle is a demo and is not logged automatically. Manually selected samples are counted and identified as samples.
 
-![EcoSort running locally with a paper photo](preview.png)
+![Recognition studio with an actual prediction on an illustrative sample](reports/EcoSort-Studio.jpg)
 
-## Two ways to run EcoSort
+## Camera and scene scanning
 
-| | Browser demo | Local application |
-| --- | --- | --- |
-| Inference | ONNX Runtime Web and WebAssembly | Python, NumPy and ONNX Runtime |
-| Interface | React in the browser | React served by FastAPI |
-| History | Current tab, up to 20 records | SQLite on the local machine |
-| Photo handling | Processed in the browser | Processed in memory by the local server |
-| Entry points | [Web app](docs/index.html) and [browser inference](docs/engine/classifier.mjs) | [API](app.py) and [inference](classifier.py) |
+Try **Scene** → **Try sample scene**. Click an item to inspect it. Use **Select area** to draw around a missed object. For an ordinary photo, open **Live camera**, turn off **Auto scan**, choose **Capture** and inspect the image before scanning. The [camera guide](guide/VISION.md) covers video, privacy, supported controls, training and evaluation.
 
-## Start on Windows
+The detector found 310 of 430 annotated objects on 297 test photos. In the 42 multi-item photos it found 69 of 175 objects. Use separate photos for difficult items. A detector match measures location only.
 
-1. Clone this repository or use **Code → Download ZIP** and **Extract All**.
-2. In VS Code choose **File → Open Folder** and open the folder containing `app.py` and `Start-Windows.bat`.
-3. Choose **Terminal → New Terminal**. In PowerShell run the command below. You can also double-click the launcher in File Explorer.
+![Live EcoSort identification of five bottles and the selected crop](reports/EcoSort-Scene.jpg)
 
-```powershell
-.\Start-Windows.bat
+## Results
+
+The table reports top-1 material predictions before abstention across six shared classes. Each original and upgraded pair uses exactly the same test photos.
+
+| Test data | MobileNetV2 baseline | EcoSort | Difference |
+|---|---:|---:|---:|
+| TrashNet | 438 / 505 · 86.73% | 460 / 505 · 91.09% | +4.36 percentage points |
+| RealWaste | 345 / 718 · 48.05% | 641 / 718 · 89.28% | +41.23 percentage points |
+
+The update uses a pretrained MobileNetV3 Large encoder, three trained neural classifier heads, an extra scope filter and a classifier for review suggestions. It also uses additional labelled training data. The gains cannot be attributed to architecture alone.
+
+Modelled materials are cardboard, glass, metal, paper, plastic and general trash. Food waste, textiles, vegetation, batteries, electronics and footwear can appear as **suggestions for verification**. A score measures relative evidence among learned classes. It cannot certify recyclability or identify dangerous substances. A photo of an electronic device, a battery or several items may still receive a confident wrong answer.
+
+## Run locally on Windows
+
+Extract the archive completely. Install 64-bit Python 3.12 with the Python launcher. Double-click **Start-Windows.bat**. First use downloads Python dependencies, creates a private environment and runs the tests. There is no paid API, separate model download or GPU requirement. Keep the terminal open and visit [localhost](http://127.0.0.1:8001). Local and public accounts are separate.
+
+For VS Code, open this directory, select the interpreter in `.venv` and choose **Run EcoSort** or **Run all tests** in the debugger. The previous standalone review exercise, including its simulated inputs, is preserved under `extras/review-demo`. It is disconnected from all production predictions.
+
+## Publish on Netlify
+
+Install Node.js 22.12 or later and run **Publish-Netlify.bat** to publish the website and account API under your own Netlify project. A new host starts with an empty account store. See the [Netlify instructions](guide/NETLIFY.md) for sign-in, deployment and verification.
+
+## Historical validation
+
+The earlier release reported 30 application tests, 23 JavaScript tests including the Netlify account integration test and 14 separate tests from the supplied review exercise. The browser runtime and Python also agreed on 18 decoded classification fixtures and 27 detector inputs. [Test notes](guide/QA.md) distinguish runtime, browser, account and camera coverage. Use [source attribution](NOTICE.md) and the [licence inventory](docs/credits.txt) before redistributing.
+
+## Problem and solution
+
+Manual sorting is inconsistent when waste materials look similar. EcoSort combines learned visual features, material classification, confidence-based review and rule-based recycling guidance. It supports human decisions rather than certifying disposal safety.
+
+## System architecture
+
+```mermaid
+flowchart TD
+ A[Image upload / camera / video] --> B[React interface]
+ B --> C[Browser worker: ONNX detector and classifier]
+ B --> D[Local FastAPI: ONNX CPU classifier]
+ C --> E[Confidence and scope review]
+ D --> E
+ E --> F[User confirmation and rule-based guidance]
+ F --> G[Authenticated metadata storage]
+ G --> H[Analytics and CSV/PDF export]
 ```
 
-The launcher uses `py -3.12` even if your default Python is 3.9. It creates a local .venv, installs packages from PyPI on the first run and runs 10 tests. The model and example photos are included. Keep the terminal open and visit [EcoSort](http://127.0.0.1:8001) if your browser does not open. Press Ctrl+C to stop.
+The hosted and local paths are alternatives; the local browser still handles item detection. See [TECHNICAL.md](TECHNICAL.md) for the full technical guide and [publication checks](reports/PUBLICATION-CHECKS.md) for current verification limits. Raw datasets are not bundled. Review [NOTICE.md](NOTICE.md) before redistribution, particularly the unresolved RealWaste licensing discrepancy.
 
-## Check the result
+## Source map
 
-| Choose a sample | Expected top score | What to check |
-| --- | --- | --- |
-| Paper | Paper, about 99.9% | Accepted |
-| Glass | Glass, about 54.8% | Pending |
-| Trash | Paper, about 94.3% | A real mistake. Select Trash and click Save review. |
-
-The 80% rule flags scores strictly below 0.80. Browser scores can vary slightly because of image decoding and resizing. After a correction, refresh the page and check **Recent predictions**. The model label and your answer remain separate. Reviews do not change the model. You can also upload one JPG, PNG or WebP under 8 MB and 16 megapixels, with each dimension at least 32 pixels.
-
-## How it works
-
-- FastAPI serves a React interface, an image endpoint and a review history. The [local API reference](http://127.0.0.1:8001/docs) may need internet for its documentation assets. The main app loads its scripts locally.
-- The app resizes the photo to 224 × 224 pixels, normalizes it and averages MobileNetV2 features from the image and its horizontal flip. A logistic regression model produces six scores with temperature scaling.
-- The SQLite file `history.sqlite3` contains timestamps, predicted labels, top scores, status and optional review labels. The app does not write photos to disk. History shows the latest 20 rows. To start fresh, stop the app and move the database to a backup folder.
-- The server binds to the local computer. It is a single-user demo. Use a simple background and one object. Complex scenes, mixed materials and unknown categories may receive high scores for incorrect classes. The app cannot determine which items your local recycling service accepts.
-
-## Verify the experiment
-
-The [TrashNet archive](https://github.com/garythung/trashnet) contained 2,527 photos. Three byte-identical duplicates were removed before stratified splitting. The training set has 1,716 photos, validation has 303 and testing has 505. The split is at image level, so visually similar items may occur across sets. Validation log loss determined the regularization and temperature. One candidate reached the 800-iteration limit during fitting. The exported model was independently run on all 505 test photos to verify the saved confusion matrix. Trash was the weakest class by recall, with 15 of 27 examples correct.
-
-See [metrics and confusion matrix](model/evaluation.json), [split manifest](model/split.csv) and [sources and licenses](NOTICE.md). Rows in the matrix are reference labels and columns are predictions. To verify the full test set without training, download the [original resized ZIP](https://raw.githubusercontent.com/garythung/trashnet/master/data/dataset-resized.zip) and run the following command with its file path.
-
-```powershell
-.\.venv\Scripts\python.exe evaluate.py "$HOME\Downloads\dataset-resized.zip"
-```
-
-## Developer commands
-
-A manual Windows setup is available if the launcher is blocked.
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest -v
-.\.venv\Scripts\python.exe app.py
-```
-
-For Linux or macOS with Python 3.12, use the following commands.
-
-```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m unittest -v
-.venv/bin/python app.py
-```
-
-For VS Code debugging, choose **Python: Select Interpreter** and select the project .venv, then **Run EcoSort**. If port 8001 is busy, check whether EcoSort is already running. To use a different port, run `python -m uvicorn app:app --host 127.0.0.1 --port 8002` with the project environment active.
-
-Optional retraining downloads the public images and backbone, verifies both archives and overwrites the model and metrics. Work in a copy. With the project environment active, run `python -m pip install -r requirements-train.txt`, then `python train.py`. Small differences are possible across platforms. The optional React build command is `npx --yes esbuild@0.24.2 ui.jsx --target=es2020 --outfile=static/app.js`. The compiled app is already included.
-
-## Browser build
-
-The [docs](docs/) directory contains the complete static demo and its runtime assets. To preview it locally, run `python -m http.server 8080 --bind 127.0.0.1 --directory docs` at the repository root, then open [the browser preview](http://127.0.0.1:8080/). This is also the folder to serve if you choose GitHub Pages. Changes on GitHub do not automatically update the independently hosted live demo.
-
-After changing [browser-ui.jsx](browser-ui.jsx), run `npx --yes esbuild@0.24.2 browser-ui.jsx --format=esm --target=es2020 --outfile=docs/app.js`. After retraining the Python model, run `python sync_web_model.py` to refresh browser weights, samples and metrics. Recheck both versions before publishing a new result.
-
-For a cross-check with Python 3.12 and Node.js 22 or newer installed, run `python verify_browser.py` in the project environment. This checks all seven demo photos with the browser inference code and compares them against the Python predictions. It does not require a browser session.
-
-## Credits
-
-See [source attribution](NOTICE.md) and [browser components and licenses](docs/credits.txt) for TrashNet, MobileNetV2, React and ONNX Runtime.
+| Area | Entry point |
+|---|---|
+| React studio | `src/ui.jsx`, `src/core.mjs`, `src/engine.mjs`, `docs/style.css` |
+| Browser inference | `docs/engine/worker.mjs`, `docs/engine/classifier.mjs` |
+| Python inference and accounts | `classifier.py`, `app.py`, `accounts.py`, `storage.py` |
+| Portable hosted API | `hosting/api.ts`, `hosting/index.ts`, `hosting/migrations/` |
+| Camera and detection | `src/Camera.jsx`, `src/scanner.mjs`, `docs/engine/locate.mjs`, `vision/` |
+| Reproduction | `train.py`, `release.py`, `evaluate.py`, `verify_browser.py`, `benchmark.py` |
+| Metrics and audit | `model/manifest.csv`, `model/evaluation.json`, `reports/` |

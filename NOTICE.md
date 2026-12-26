@@ -18,3 +18,16 @@
 ## Browser edition
 
 The [static site](docs/) also includes the TrashNet image `dataset-resized/plastic/plastic393.jpg` as `images/bottle.jpg`. See [browser credits](docs/credits.txt) for the ONNX Runtime Web attribution, [MIT license](docs/licenses/ORT.txt) and [third-party notices](docs/licenses/ThirdPartyNotices.txt). The browser implementation decompresses a copy of the feature extractor and reads the trained classifier in binary form.
+
+## Current model and historical baseline
+
+The previous notes describe the supplied baseline. Its graph and fitted head now live in `model/legacy.onnx` and `model/legacy.npz`. Original sample attributions remain applicable. The current encoder uses TorchVision MobileNetV3 Large with IMAGENET1K_V2 weights. The output classifier was removed and three hidden layers were fused into the exported inference graph. See [TorchVision licence](docs/licenses/TorchVision.txt) and [browser credits](docs/credits.txt) for all additional sample IDs, art provenance and dependency notices.
+
+RealWaste was created by Sam Single, Saeid Iranmanesh and Raad Raad (2023). [UCI dataset and DOI](https://doi.org/10.24432/C5SS4G) · [author repository](https://github.com/sam-single/realwaste). RealWaste images were partitioned, decoded, resized, mirrored and used for fitting and evaluation. The archive README specifies [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), while UCI lists CC BY 4.0. This educational release applies the noncommercial, attribution and share-alike conditions to RealWaste-derived artifacts. Resolve the discrepancy and check upstream weight rights before commercial use. RealWaste photos are excluded from the distribution.
+
+The studio sample and login illustration are AI-generated images. They were excluded from fitting and evaluation. They have no role in establishing accuracy. The assistant uses general sorting information, including [EPA common recyclables](https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables). Local collection rules must be checked separately.
+
+
+## Camera and supplementary review models
+
+The item locator uses TorchVision SSDLite COCO features and a new convolutional head trained on Student Garbage Classifier data. The unchanged five-bottle tuning example and dataset attribution appear in [browser credits](docs/credits.txt). The camera overlays boxes at runtime. The additional review head uses battery and footwear examples from Mostafa Mohamed's Garbage Classification dataset and electronics from akshat103's E-Waste Image Dataset. [Vision notes](guide/VISION.md) cover partitioning, processing and limitations. The data archives remain separate from this distribution.
