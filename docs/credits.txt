@@ -1,9 +1,29 @@
-EcoSort | Browser edition
+EcoSort | Jayanth K C | Educational, noncommercial edition
 
-The project uses the EcoSort rebuild's six-class head and frozen feature extractor.
-This browser adaptation uses React, WebAssembly and single-threaded ONNX Runtime Web 1.22.
-The model uses 224 x 224 RGB images and an additional mirrored view per prediction.
-Reviews stay in session storage. The web app has no shared prediction database.
+Photos are processed on the device. Signed-in history stores prediction metadata.
+Three learned 192-unit readouts share one MobileNetV3 Large encoder. A binary
+filter and secondary head flag possible unsupported waste.
+
+RealWaste by Single, S., Iranmanesh, S. & Raad, R. (2023).
+UCI Machine Learning Repository. https://doi.org/10.24432/C5SS4G
+https://github.com/sam-single/realwaste
+The data archive specifies CC BY-NC-SA 4.0. The UCI listing differs.
+Use the more restrictive terms for these derived training artifacts.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Changes include splits, resizing, mirroring, label mapping and trained weights.
+No RealWaste photos are included in this web app.
+
+TorchVision MobileNetV3 Large, ImageNet weights V2
+https://github.com/pytorch/vision · licences in licenses/TorchVision.txt
+The original classifier was replaced and the graph exported to ONNX.
+The sign-in artwork and the studio plastic bottle are AI-generated illustrations.
+The studio sample is classified on demand. It is excluded from training and metrics.
+
+Inter · SIL OFL (licenses/Inter.txt)
+Lucide · ISC and MIT (licenses/Lucide.txt)
+pdf-lib · MIT (licenses/PDF-lib.txt)
+General sorting guidance https://www.epa.gov/recycle/how-do-i-recycle-common-recyclables
+Ask your local collection service about eligible items and special waste.
 
 Sources
 
@@ -14,7 +34,7 @@ cardboard290.jpg, glass183.jpg, metal166.jpg, paper140.jpg, plastic13.jpg,
 trash123.jpg and plastic393.jpg (bottle).
 MIT notice at /licenses/TrashNet.txt
 
-MobileNetV2-12 from ONNX Model Zoo
+Historical baseline only · MobileNetV2-12 from ONNX Model Zoo
 https://github.com/onnx/models/tree/main/validated/vision/classification/mobilenet
 Modified by taking the output of tensor 472 and specifying its shape
 as batch_size by 1280 features. The final classifier is trained separately
@@ -28,3 +48,26 @@ MIT notice at /licenses/ORT.txt and other notices at /licenses/ThirdPartyNotices
 React and ReactDOM 18.3.1
 https://github.com/facebook/react
 MIT notices at /licenses/React.txt and /licenses/ReactDOM.txt
+glass 11 dataset-resized/glass/glass480.jpg
+metal 15 dataset-resized/metal/metal219.jpg
+paper 17 dataset-resized/paper/paper46.jpg
+cardboard 11 dataset-resized/cardboard/cardboard181.jpg
+trash 5 dataset-resized/trash/trash8.jpg
+
+Item localization and examples/bottles.jpg
+Student, Garbage Classifier (Roboflow Universe), CC BY 4.0
+https://universe.roboflow.com/student-utr07/garbage-classifier-oehkt
+https://huggingface.co/datasets/dmedhi/garbage-image-classification-detection
+https://creativecommons.org/licenses/by/4.0/
+The bundled image is unmodified validation file plastic41_jpg.rf.20e99a4555ec97aca96d8cc39fa60d6a.jpg.
+Bounding boxes and labels are generated at runtime.
+TorchVision MobileNetV3 Large SSDLite COCO features, torchvision 0.21
+https://github.com/pytorch/vision
+
+Additional review training
+Mostafa Mohamed, Garbage Classification (battery and shoes)
+https://www.kaggle.com/datasets/mostafaabla/garbage-classification
+https://opendatacommons.org/licenses/odbl/1-0/
+E-Waste Image Dataset, akshat103, Apache 2.0
+https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset
+Training archives are not bundled.
