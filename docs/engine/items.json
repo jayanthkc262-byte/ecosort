@@ -1,0 +1,27 @@
+{
+  "source_train": 2642,
+  "source_boxes": 3901,
+  "mosaic": 2150,
+  "tuning": 100,
+  "epoch": 10,
+  "threshold": 0.42,
+  "holdout": {
+    "photos": 297,
+    "reference_boxes": 430,
+    "detections": 389,
+    "matches": 310,
+    "precision": 0.7969151670951157,
+    "recall": 0.7209302325581395,
+    "f1": 0.757020757020757
+  },
+  "multiple": {
+    "photos": 42,
+    "reference_boxes": 175,
+    "detections": 121,
+    "matches": 69,
+    "precision": 0.5702479338842975,
+    "recall": 0.3942857142857143,
+    "f1": 0.46621621621621623
+  },
+  "median_cpu_ms": 16.58910400010427
+}
