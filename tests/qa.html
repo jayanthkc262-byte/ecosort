@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>EcoSort integration checks</title>
+<style>body{font:16px sans-serif;display:flex;gap:34px}iframe{border:1px solid #aaa;width:390px;height:844px}pre{max-width:670px;white-space:pre-wrap}</style>
+<iframe title="390px phone" src="/"></iframe>
+<section><button id="test">Run account integration tests</button><pre id="status"></pre></section>
+<script type=module>
+let out=document.querySelector('pre')
+const log=line=>out.textContent+=line+'\n'
+async function req(path,method='GET',data,expected=200){
+ const res=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json','X-EcoSort':'4'},body:JSON.stringify(data)})
+ let value=await res.json()
+ if(res.status!==expected)throw Error(method+' '+path+' HTTP '+res.status+' '+JSON.stringify(value).slice(0,120))
+ return value
+}
+function verify(ok,desc){if(!ok)throw Error(desc); log('PASS  '+desc)}
+function temp(){return {username:'test_'+crypto.randomUUID().slice(0,8),password:crypto.randomUUID()}}
+document.querySelector('#test').onclick=async()=>{
+ out.innerText=''
+ const a=temp(),b=temp()
+ try{
+  if((await req('session')).username)throw Error('Start from signed out QA session only')
+  await req('history','GET',undefined,401)
+  await req('register','POST',a)
+  verify((await req('session')).username===a.username,'Sign up and session')
+  let r={id:crypto.randomUUID(),source:'sample',sample:'glass',label:'glass',scores:{cardboard:0,glass:.55,metal:.45,paper:0,plastic:0,trash:0},score:.55,reason:'low',ms:30,inference_ms:20,model:'4.0'}
+  const key='history/'+r.id
+  await req('history','POST',r)
+  verify((await req('history'))[0].decision==='pending','Pending scan persisted')
+  await req('logout','POST')
+  await req('register','POST',b)
+  verify((await req('history')).length===0,'Separate user histories')
+  await req(key,'DELETE',undefined,404); await req(key,'PUT',{label:'metal'},409)
+  log('PASS  Private deletes and reviews')
+  await req('account','DELETE')
+  await req('login','POST',a)
+  await req(key,'PUT',{label:'metal'})
+  await req(key,'PUT',{label:'glass'},409)
+  verify((await req('history'))[0].confirmed==='metal','Sign back in, correct and reject repeated review')
+  await req(key,'DELETE')
+  verify((await req('history')).length===0,'Delete single scan')
+  await req('history','POST',r);await req('history','DELETE')
+  verify((await req('history')).length===0,'Clear scans')
+  await req('account','DELETE')
+  verify(!(await req('session')).username,'Remove disposable test account and invalidate session')
+ }catch(e){log('FAIL  '+e.message)}
+}
+</script>
